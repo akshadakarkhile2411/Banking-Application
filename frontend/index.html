@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RupeeFlow - Digital Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-decor">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-building-columns brand-icon"></i>
+                <span class="brand-name">Rupee<span>Flow</span></span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" id="nav-dashboard">
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item" id="nav-new-account">
+                    <i class="fa-solid fa-user-plus"></i> New Account
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Digital Banking Engine v1.0</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="welcome-text">
+                    <h1>Welcome Back</h1>
+                    <p class="subtitle">Here's your banking overview for today</p>
+                </div>
+                <div class="system-status">
+                    <span class="status-indicator"></span>
+                    <span class="status-text">Connected to Core API</span>
+                </div>
+            </header>
+
+            <!-- Stats Section -->
+            <section class="stats-grid">
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon-wrapper blue-glow">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Balance</h3>
+                        <p class="stat-value" id="total-balance">₹0.00</p>
+                    </div>
+                </div>
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon-wrapper purple-glow">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Accounts</h3>
+                        <p class="stat-value" id="total-accounts">0</p>
+                    </div>
+                </div>
+                <div class="stat-card glass-panel">
+                    <div class="stat-icon-wrapper green-glow">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Average Balance</h3>
+                        <p class="stat-value" id="avg-balance">₹0.00</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Sections container -->
+            <div class="content-body">
+                <!-- Accounts Directory List -->
+                <div class="card-section glass-panel" id="section-accounts-list">
+                    <div class="section-header">
+                        <h2>Accounts Directory</h2>
+                        <button class="btn btn-primary" id="btn-add-account-shortcut">
+                            <i class="fa-solid fa-plus"></i> Add Account
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="accounts-table">
+                            <thead>
+                                <tr>
+                                    <th>Account ID</th>
+                                    <th>Holder Name</th>
+                                    <th>Current Balance</th>
+                                    <th class="text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="accounts-table-body">
+                                <!-- Dynamic entries go here -->
+                                <tr>
+                                    <td colspan="4" class="loading-state">
+                                        <i class="fa-solid fa-circle-notch fa-spin"></i> Fetching records from server...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Create Account Panel (Hidden by default or toggled) -->
+                <div class="card-section glass-panel hidden" id="section-create-account">
+                    <div class="section-header">
+                        <h2>Create New Account</h2>
+                        <button class="btn btn-secondary" id="btn-back-to-dashboard">
+                            <i class="fa-solid fa-arrow-left"></i> Back
+                        </button>
+                    </div>
+                    <form id="create-account-form" class="banking-form">
+                        <div class="form-group">
+                            <label for="holderName">Account Holder Name</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-user"></i>
+                                <input type="text" id="holderName" placeholder="Enter full name" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="initialBalance">Initial Deposit (₹)</label>
+                            <div class="input-wrapper">
+                                <span class="currency-symbol">₹</span>
+                                <input type="number" id="initialBalance" placeholder="0.00" min="0" step="0.01" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fa-solid fa-check"></i> Create Account
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals for Transaction Actions -->
+    <div class="modal-overlay hidden" id="transaction-modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h3 id="modal-title">Deposit Funds</h3>
+                <button class="close-modal-btn" id="btn-close-modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="account-summary-card">
+                    <p class="summary-label">Account Holder</p>
+                    <p class="summary-value" id="modal-holder-name">Loading...</p>
+                    <p class="summary-label mt-3">Account ID</p>
+                    <p class="summary-value" id="modal-account-id">#0</p>
+                </div>
+                <form id="transaction-form" class="banking-form">
+                    <input type="hidden" id="modal-action-type">
+                    <input type="hidden" id="modal-target-id">
+                    <div class="form-group">
+                        <label for="transaction-amount">Amount (₹)</label>
+                        <div class="input-wrapper">
+                            <span class="currency-symbol">₹</span>
+                            <input type="number" id="transaction-amount" placeholder="0.00" min="0.01" step="0.01" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" id="btn-submit-transaction">
+                        Confirm Transaction
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
